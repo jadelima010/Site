@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anúncio do filme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#02030a;--ink:#ffffff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.4}
+  .tela{max-width:520px;margin:0 auto;min-height:100vh}
+
+  .hero{position:relative;width:100%;aspect-ratio:1/1.05;background:#0b0d17 center/cover no-repeat;
+    -webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 98%);
+            mask-image:linear-gradient(to bottom,#000 45%,transparent 98%)}
+
+  .texto{padding:0 24px;margin-top:-22%;position:relative}
+  .selo{font-size:2.1rem;font-weight:800;letter-spacing:-.04em;margin:0 0 6px}
+  .titulo{font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-weight:600;
+    font-size:clamp(2.6rem,12vw,3.6rem);line-height:.98;letter-spacing:.01em;text-transform:uppercase;
+    white-space:pre-line;margin:0 0 26px}
+
+  .barra{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;color:#111;
+    border-radius:16px;padding:20px 22px;text-decoration:none;margin:0 24px 28px}
+  .barra b{font-size:1.35rem;letter-spacing:-.03em;white-space:nowrap}
+  .barra span{font-size:1rem;text-align:right}
+  a.barra:focus-visible{outline:2px solid #f2b84b;outline-offset:2px}
+
+  .rodape{padding:8px 24px 44px;text-align:center}
+  .logo{display:block;margin:0 auto 18px;max-width:170px;max-height:64px;object-fit:contain}
+  .redes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .redes a{padding:10px 16px;border-radius:99px;border:1px solid #3a3f55;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+  .redes a:not([href]){opacity:.35}
+  .redes a:focus-visible,.rodape>a:focus-visible{outline:2px solid #f2b84b;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="tela">
+  <div class="hero" id="hero" role="img" aria-label="Foto do filme"></div>
+
+  <div class="texto">
+    <p class="selo" id="selo"></p>
+    <h1 class="titulo" id="titulo"></h1>
+  </div>
+
+  <a style="display:none;"   class="barra" id="barra"><b id="marca"></b><span id="chamada"></span></a>
+
+  <footer class="rodape">
+    <a style="display:none;" id="logo-link"><img class="logo" id="logo" alt="Logo" hidden></a>
+    <nav class="redes" id="redes" aria-label="Redes sociais"></nav>
+  </footer>
+</div>
+
+<script src="https://translate.google.com/translate_a/element.js?cb=iniciarTradutor"></script>
+<script>
+  // Edite aqui o conteúdo do anúncio
+  const ANUNCIO = {
+    foto:    '20261124_155858.jpg',   // link (src) da imagem, ex.: 'https://site.com/foto.jpg'
+    selo:    'jade lima',
+    titulo:  '',
+    marca:   'Teste grátis',
+    chamada: 'Período de teste gratuito de 30 dias',
+    link:    '',   // link da barra branca (opcional)
+
+    logo:     '',  // link (src) da imagem da logo
+    logoLink: '',  // para onde a logo leva ao clicar (opcional)
+    redes: {
+      Twitter:   'https://x.com/jadelima_010',  // ex.: ''
+     /* WhatsApp:  '',  // ex.: 'https://wa.me/5511999999999'
+      Instagram: '',  // ex.: 'https://instagram.com/seuperfil'
+      TikTok:    ''   // ex.: 'https://tiktok.com/@seuperfil'*/
+    }
+  };
+
+  const $ = id => document.getElementById(id);
+  if (ANUNCIO.foto) $('hero').style.backgroundImage = `url("${ANUNCIO.foto.replace(/"/g, '%22')}")`;
+  $('selo').textContent = ANUNCIO.selo;
+  $('titulo').textContent = ANUNCIO.titulo;
+  $('marca').textContent = ANUNCIO.marca;
+  $('chamada').textContent = ANUNCIO.chamada;
+  if (ANUNCIO.link){ const b = $('barra'); b.href = ANUNCIO.link; b.target = '_blank'; b.rel = 'noopener'; }
+
+  // logo + redirecionamento
+  if (ANUNCIO.logo){ const l = $('logo'); l.src = ANUNCIO.logo; l.hidden = false; }
+  if (ANUNCIO.logoLink){ const a = $('logo-link'); a.href = ANUNCIO.logoLink; a.target = '_blank'; a.rel = 'noopener'; }
+
+  // redes sociais (as sem link ficam apagadas)
+  Object.entries(ANUNCIO.redes).forEach(([nome, url]) => {
+    const a = document.createElement('a');
+    a.textContent = nome;
+    if (url){ a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+    $('redes').appendChild(a);
+  });
+</script>
+</body>
+</html>
