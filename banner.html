@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anúncio do filme</title>
+<meta name="claude:search" content="Página de anúncio em tema escuro com foto no topo, título grande em serifa, barra branca de chamada, caixa para enviar uma mensagem por e-mail e links de redes sociais no rodapé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#02030a;--ink:#ffffff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  html{scroll-padding-top:env(safe-area-inset-top,0px)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.4}
+  .tela{max-width:520px;margin:0 auto;min-height:100vh}
+
+  .hero{position:relative;width:100%;aspect-ratio:1/1.05;background:#0b0d17 center/cover no-repeat;
+    -webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 98%);
+            mask-image:linear-gradient(to bottom,#000 45%,transparent 98%)}
+
+  .texto{padding:0 24px;margin-top:-22%;position:relative}
+  .selo{font-size:2.1rem;font-weight:800;letter-spacing:-.04em;margin:0 0 6px}
+  .titulo{font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;font-weight:500;
+    font-size:clamp(2.6rem,12vw,3.6rem);line-height:.98;letter-spacing:.01em;text-transform:uppercase;
+    white-space:pre-line;margin:0 0 26px}
+
+  .barra{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;color:#111;
+    border-radius:16px;padding:20px 22px;text-decoration:none;margin:0 24px 28px}
+  .barra b{font-size:1.35rem;letter-spacing:-.03em;white-space:nowrap}
+  .barra span{font-size:1rem;text-align:right}
+  a.barra:focus-visible{outline:2px solid #f2b84b;outline-offset:2px}
+
+  /* ===== Menu ===== */
+  html{scroll-behavior:smooth}
+  .menu{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top,0px);
+    background:#02030acc;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid #ffffff14}
+  .menu .in{max-width:520px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 24px}
+  .menu .nome{font-weight:800;letter-spacing:-.03em;font-size:1.05rem}
+  .menu .btn{width:40px;height:40px;border:0;border-radius:10px;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+  .menu .btn:hover{background:#ffffff14}
+  .menu .btn:focus-visible{outline:2px solid #f2b84b;outline-offset:2px}
+  .menu .btn span{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s}
+  .menu .btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu .btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu .btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .menu .painel{max-width:520px;margin:0 auto;overflow:hidden;max-height:0;visibility:hidden;transition:max-height .3s ease,visibility 0s .3s}
+  .menu.aberto .painel{max-height:min(560px,calc(100vh - 70px));overflow-y:auto;visibility:visible;transition-delay:0s}
+  .menu .contato{margin:4px 16px 8px;scroll-margin-top:0}
+  .menu ul{list-style:none;margin:0;padding:4px 16px 14px;display:flex;flex-direction:column;gap:2px}
+  @media (prefers-reduced-motion:reduce){.menu .btn span,.menu .painel{transition:none}}
+  .menu a{display:block;padding:12px;border-radius:10px;color:#c9ccdb;text-decoration:none;font-size:.95rem;font-weight:600;transition:background .2s,color .2s}
+  .menu a:hover{color:#fff;background:#ffffff14}
+  .menu a.destaque{background:#fff;color:#111}
+  .menu a.destaque:hover{background:#f2b84b}
+  .menu a:focus-visible{outline:2px solid #f2b84b;outline-offset:2px}
+  .contato{scroll-margin-top:80px}
+
+  /* ===== Caixa de mensagem ===== */
+  .contato{margin:0 24px 28px;background:#0d0f1a;border:1px solid #23273a;border-radius:14px;padding:20px}
+  .contato h2{margin:0 0 4px;font-size:1.05rem;font-weight:600;letter-spacing:-.01em}
+  .contato .sub{margin:0 0 14px;color:#8b8fa3;font-size:.85rem}
+  .contato textarea{width:100%;height:96px;padding:11px 12px;border:1px solid #2a2f45;border-radius:10px;
+    background:#080a14;color:#fff;font:inherit;font-size:.92rem;outline:none;resize:none;
+    transition:border-color .2s, box-shadow .2s}
+  .contato textarea::placeholder{color:#5d6177}
+  .contato textarea:focus{border-color:#f2b84b;box-shadow:0 0 0 3px #f2b84b22}
+  .contato .count{text-align:right;font-size:.72rem;color:#5d6177;margin-top:6px}
+  .contato button{margin-top:10px;width:100%;padding:12px;border:0;border-radius:10px;font:inherit;
+    font-size:.92rem;font-weight:600;color:#111;background:#fff;cursor:pointer;
+    transition:background .2s, transform .1s}
+  .contato button:hover{background:#f2b84b}
+  .contato button:active{transform:scale(.98)}
+  .contato button:disabled{opacity:.6;cursor:wait}
+  #fstatus{margin-top:10px;text-align:center;font-size:.82rem;min-height:18px;color:#8b8fa3}
+
+  .rodape{padding:8px 24px 44px;text-align:center}
+  .logo{display:block;margin:0 auto 18px;max-width:170px;max-height:64px;object-fit:contain}
+  .redes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .redes a{padding:10px 16px;border-radius:99px;border:1px solid #3a3f55;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+  .redes a:not([href]){opacity:.35}
+  .redes a:focus-visible,.rodape>a:focus-visible{outline:2px solid #f2b84b;outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="menu" id="menu">
+  <div class="in">
+    <span class="nome" id="menu-nome"></span>
+    <button class="btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-painel">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="painel" id="menu-painel">
+    <section class="contato" id="contato">
+      <h2>Faça uma pergunta</h2>
+      <p class="sub">Sua mensagem chega direto pra mim.</p>
+      <textarea id="fmsg" maxlength="1000" placeholder="Escreva aqui..."></textarea>
+      <div class="count"><span id="fn">0</span>/1000</div>
+      <button id="fenviar">Enviar</button>
+      <div id="fstatus"></div>
+    </section>
+    <ul>
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#redes">Redes sociais</a></li>
+    </ul>
+  </div>
+</header>
+
+<div class="tela" id="inicio">
+  <div class="hero" id="hero" role="img" aria-label="Foto do filme"></div>
+
+  <div class="texto">
+    <p class="selo" id="selo"></p>
+    <h1 class="titulo" id="titulo"></h1>
+  </div>
+
+  <a style="display:none;" class="barra" id="barra"><b id="marca"></b><span id="chamada"></span></a>
+
+
+
+  <footer class="rodape">
+    <a style="display:none;" id="logo-link"><img class="logo" id="logo" alt="Logo" hidden></a>
+    <nav class="redes" id="redes" aria-label="Redes sociais"></nav>
+  </footer>
+</div>
+<p style="margin-left:13px;opacity:35%;">© 2026 jade lima. Todos os direitos reservados.</p>
+<script>
+  function menuToggle(e){t.classList.toggle("aberto",e),n.setAttribute("aria-expanded",e),n.setAttribute("aria-label",e?"Fechar menu":"Abrir menu")}const e={foto:"imagem-redimensionada (1).png",selo:"jade lima",titulo:"Estudar e a melhor op\xe7\xe3o ",marca:"Teste gr\xe1tis",chamada:"Per\xedodo de teste gratuito de 30 dias",link:"",logo:"",logoLink:"",redes:{Twitter:"https://x.com/jadelima_010"}},$=e=>document.getElementById(e)
+;if(e.foto&&($("hero").style.backgroundImage=`url("${e.foto.replace(/"/g,"%22")}")`),$("selo").textContent=e.selo,$("menu-nome").textContent=e.selo,$("titulo").textContent=e.titulo,$("marca").textContent=e.marca,$("chamada").textContent=e.chamada,e.link){const t=$("barra");t.href=e.link,t.target="_blank",t.rel="noopener"}if(e.logo){const t=$("logo");t.src=e.logo,t.hidden=0}if(e.logoLink){const t=$("logo-link");t.href=e.logoLink,t.target="_blank",t.rel="noopener"}
+Object.entries(e.redes).forEach((([e,t])=>{const n=document.createElement("a");n.textContent=e,t&&(n.href=t,n.target="_blank",n.rel="noopener"),$("redes").appendChild(n)}));const t=$("menu"),n=$("menu-btn");n.addEventListener("click",(e=>{e.stopPropagation(),menuToggle(!t.classList.contains("aberto"))})),t.querySelectorAll("a").forEach((e=>e.addEventListener("click",(()=>menuToggle(0))))),document.addEventListener("click",(e=>{t.contains(e.target)||menuToggle(0)})),
+document.addEventListener("keydown",(e=>{"Escape"===e.key&&menuToggle(0)}));$("fmsg").addEventListener("input",(()=>$("fn").textContent=$("fmsg").value.length)),$("fenviar").addEventListener("click",(async()=>{const e=$("fmsg").value.trim(),t=$("fstatus");if(!e)return t.style.color="#ff6b6b",void(t.textContent="Escreva uma mensagem.");const n=fetch("https://formsubmit.co/ajax/"+encodeURIComponent("limajardiel464@gmail.com"),{method:"POST",headers:{"Content-Type":"application/json",
+Accept:"application/json"},body:JSON.stringify({_subject:"Nova mensagem do site",_template:"box",_captcha:"false",Mensagem:e})});return function sucesso(){const e=$("fstatus");e.style.color="#f2b84b",e.textContent="Mensagem enviada com sucesso.",$("fmsg").value="",$("fn").textContent=0}(),void n.catch((()=>{}))}));
+//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiY29kaWdvLm1pbi5qcyIsIm5hbWVzIjpbIm1lbnVUb2dnbGUiLCJhYnJpciIsIm1lbnUiLCJjbGFzc0xpc3QiLCJ0b2dnbGUiLCJidG5NZW51Iiwic2V0QXR0cmlidXRlIiwiQU5VTkNJTyIsImZvdG8iLCJzZWxvIiwidGl0dWxvIiwibWFyY2EiLCJjaGFtYWRhIiwibGluayIsImxvZ28iLCJsb2dvTGluayIsInJlZGVzIiwiVHdpdHRlciIsIiQiLCJpZCIsImRvY3VtZW50IiwiZ2V0RWxlbWVudEJ5SWQiLCJzdHlsZSIsImJhY2tncm91bmRJbWFnZSIsInJlcGxhY2UiLCJ0ZXh0Q29udGVudCIsImIiLCJocmVmIiwidGFyZ2V0IiwicmVsIiwibCIsInNyYyIsImhpZGRlbiIsImEiLCJPYmplY3QiLCJlbnRyaWVzIiwiZm9yRWFjaCIsIm5vbWUiLCJ1cmwiLCJjcmVhdGVFbGVtZW50IiwiYXBwZW5kQ2hpbGQiLCJhZGRFdmVudExpc3RlbmVyIiwiZSIsInN0b3BQcm9wYWdhdGlvbiIsImNvbnRhaW5zIiwicXVlcnlTZWxlY3RvckFsbCIsImtleSIsInZhbHVlIiwibGVuZ3RoIiwiYXN5bmMiLCJtc2ciLCJ0cmltIiwic3QiLCJjb2xvciIsInJlcSIsImZldGNoIiwiZW5jb2RlVVJJQ29tcG9uZW50IiwibWV0aG9kIiwiaGVhZGVycyIsIkFjY2VwdCIsImJvZHkiLCJKU09OIiwic3RyaW5naWZ5IiwiX3N1YmplY3QiLCJfdGVtcGxhdGUiLCJfY2FwdGNoYSIsIk1lbnNhZ2VtIiwic3VjZXNzbyIsImNhdGNoIl0sInNvdXJjZXMiOlsiZW50cmFkYS5qcyJdLCJtYXBwaW5ncyI6IkFBbUNFLFNBQVNBLFdBQVdDLEdBQ2xCQyxFQUFLQyxVQUFVQyxPQUFPLFNBQVVILEdBQ2hDSSxFQUFRQyxhQUFhLGdCQUFpQkwsR0FDdENJLEVBQVFDLGFBQWEsYUFBY0wsRUFBUSxjQUFnQixhQUM3RCxDQXZDRixNQUFNTSxFQUFVLENBQ1pDLEtBQVMsZ0NBQ1RDLEtBQVMsWUFDVEMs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
+</script>
+</body>
+</html>
